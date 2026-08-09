@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= list.title %></title>
+    <style>
+        div img{
+            height:400px;
+            width:400px;
+            border-radius: 16px;
+            
+        }
+    </style>
+</head>
+<body>
+    <form method="get" action="/listings">
+        <button>Back to List</button>
+    </form>
+    <div>
+        <h3><%= list.title %></h3>
+        <p><%= list.description %></p>
+        <div>
+            <img src="<%= list.image.url %>" alt="random">
+        </div>
+        <p>&#8377; <%= list.price %></p>
+        <p><%= list.location %></p>
+        <p><%= list.country %></p>
+    </div>
+    <div>
+        <form method="get" action="/listings/<%= list._id %>/edit">
+            <button>Edit</button>
+        </form>
+    </div><br>
+    <div>
+        <form method="post" action="/listings/<%= list._id %>?_method=delete">
+            <button>Delete</button>
+        </form>
+    </div>
+</body>
+</html>

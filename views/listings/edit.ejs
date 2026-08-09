@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit<%= list.title %></title>
+</head>
+<body>
+    <h2>You are Editing <%= list._id %></h2>
+    <form method="post" action="/listings/<%= list._id %>?_method=put">
+        <input type="text" name="title" placeholder="Enter your property title"><br><br>
+        <textarea name="description" rows="20" cols="20">Enetr the description</textarea><br><br>
+        <input type="url" name="url" placeholder="Enter the url"><br><br>
+        <input type="number" name="price" placeholder="Enter price"><br><br>
+        <input type="text" name="location" placeholder="Enter the location"><br><br>
+        <input type="text" name="country" placeholder="country name"><br><br>
+        <button>Edited</button>
+    </form>
+</body>
+</html>
